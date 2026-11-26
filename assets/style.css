@@ -28,6 +28,7 @@ body {
   color: var(--cream);
   font: 400 16.5px/1.6 var(--sans);
   overflow-x: hidden;
+  overflow-x: clip;
   overflow-wrap: break-word;
   padding-bottom: calc(var(--dock-h) + var(--safe-b) + 8px);
   -webkit-font-smoothing: antialiased;
@@ -317,6 +318,7 @@ a.card:hover { border-color: rgba(200, 134, 42, .5); color: var(--cream); }
 .tile svg { width: 24px; height: 24px; color: var(--amber-hi); flex: none; }
 .tile strong { display: block; }
 .tile span { font-size: .85rem; color: var(--muted); }
+.tile .ph { color: var(--amber-hi); font-size: .74rem; margin-top: 4px; }
 .tile .go { margin-left: auto; width: 18px; height: 18px; color: var(--muted); }
 .tile:hover { border-color: rgba(200, 134, 42, .5); color: var(--cream); }
 
