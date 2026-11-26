@@ -17,12 +17,14 @@
   function setExpanded(v) {
     openers.forEach(function (b) { b.setAttribute("aria-expanded", v ? "true" : "false"); });
   }
+  var hideTimer = null;
   function openNav() {
     if (!nav) return;
+    clearTimeout(hideTimer);
     lastFocus = doc.activeElement;
     nav.hidden = false;
-    // next frame so the CSS transition runs
-    requestAnimationFrame(function () { nav.classList.add("open"); });
+    void nav.offsetWidth; // force reflow so the fade-in transition runs
+    nav.classList.add("open");
     doc.body.classList.add("nav-open");
     setExpanded(true);
     var closeBtn = nav.querySelector("[data-nav-close]");
@@ -34,7 +36,7 @@
     doc.body.classList.remove("nav-open");
     setExpanded(false);
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    setTimeout(function () { nav.hidden = true; }, reduce ? 0 : 260);
+    hideTimer = setTimeout(function () { nav.hidden = true; }, reduce ? 0 : 260);
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
   if (nav) {
@@ -47,6 +49,7 @@
       if (e.key === "Tab") {
         var f = focusables();
         if (!f.length) return;
+        if (!nav.contains(doc.activeElement)) { e.preventDefault(); f[0].focus(); return; }
         var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }

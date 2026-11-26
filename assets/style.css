@@ -247,6 +247,8 @@ ul { padding-left: 1.2em; }
 /* ---------- Media frames ---------- */
 .frame { position: relative; margin: 0; border-radius: var(--r); overflow: hidden; background: var(--card); }
 .frame img { width: 100%; height: 100%; object-fit: cover; }
+.frame.contain { background: #0b0f0d; }
+.frame.contain img { object-fit: contain; }
 .ar-43 { aspect-ratio: 4 / 3; }
 .ar-32 { aspect-ratio: 3 / 2; }
 .ar-11 { aspect-ratio: 1; }
@@ -335,7 +337,7 @@ a.card:hover { border-color: rgba(200, 134, 42, .5); color: var(--cream); }
 .subnav ul::-webkit-scrollbar { display: none; }
 .subnav a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--cream); text-decoration: none; white-space: nowrap; font-size: .9rem; font-weight: 500; }
 .subnav a.active, .subnav a:hover { background: var(--amber); color: #170f05; border-color: var(--amber); }
-.menu-sec { scroll-margin-top: calc(var(--header-h) + 70px); }
+.menu-sec { scroll-margin-top: 56px; }
 .items { list-style: none; padding: 0; margin: 0; }
 .items li { padding: 12px 0; border-bottom: 1px dashed rgba(236, 224, 198, .18); }
 .items .row { display: flex; align-items: baseline; gap: 10px; }
@@ -401,7 +403,6 @@ fieldset.field { border: 0; padding: 0; margin: 0; }
 .form-card { background: var(--card); border: 1px solid rgba(200, 134, 42, .35); border-radius: 18px; padding: 20px 16px; }
 .form-status { padding: 12px 14px; border-radius: 12px; background: rgba(200, 134, 42, .12); border: 1px solid rgba(200, 134, 42, .4); font-size: .92rem; }
 .form-status[hidden] { display: none; }
-#book { scroll-margin-top: calc(var(--header-h) + 8px); }
 
 .stay { display: grid; gap: 0; border-radius: 18px; overflow: hidden; background: var(--card); border: 1px solid var(--line); }
 .stay-body { padding: 18px; }
